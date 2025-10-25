@@ -16,6 +16,7 @@ import com.counterintuitive.multitapcounter.databinding.FragmentSecondBinding;
 public class SecondFragment extends Fragment {
 
     private FragmentSecondBinding binding;
+    private int counter = 0;
 
     @Override
     public View onCreateView(
@@ -30,10 +31,12 @@ public class SecondFragment extends Fragment {
 
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.textviewSecond.setText("0");
         view.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                Toast.makeText(getContext(), "Second Fragment Tapped", Toast.LENGTH_SHORT).show();
+                counter++;
+                binding.textviewSecond.setText(String.valueOf(counter));
                 return true;
             }
                 return false;
